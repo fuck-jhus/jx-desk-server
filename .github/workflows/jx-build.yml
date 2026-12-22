@@ -1,0 +1,40 @@
+name: JX Desk server build
+
+# Upstream's build.yaml also pushes Docker images to RustDesk's accounts, so it is replaced here.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "**.md"
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: linux ${{ matrix.arch }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x86_64, os: ubuntu-22.04 }
+          - { arch: aarch64, os: ubuntu-22.04-arm }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          submodules: recursive
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo build --release --locked
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jx-desk-server-linux-${{ matrix.arch }}
+          path: |
+            target/release/hbbs
+            target/release/hbbr
+            target/release/rustdesk-utils
+          if-no-files-found: error

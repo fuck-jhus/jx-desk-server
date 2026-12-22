@@ -1,3 +1,5 @@
+> **JX Desk** es un fork independiente de [RustDesk](https://github.com/rustdesk/rustdesk-server) 1.1.16, sin relación con sus autores. Todavía no hay versiones publicadas: la marca y los servidores propios están en preparación. Licencia: AGPL-3.0.
+
 # RustDesk Server Program
 
 [![build](https://github.com/rustdesk/rustdesk-server/actions/workflows/build.yaml/badge.svg)](https://github.com/rustdesk/rustdesk-server/actions/workflows/build.yaml)
